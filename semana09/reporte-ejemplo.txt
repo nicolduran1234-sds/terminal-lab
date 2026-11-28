@@ -1,1 +1,28 @@
 === Monitor de procesos ===
+Usuario: Nicky 🌸
+Fecha:   Sat Nov 28 12:12:34     2026
+
+=== Procesos del usuario ordenados por %CPU ===
+    PID STAT  %CPU  %MEM COMMAND
+   1688 S      0.0   0.1 /usr/bin/bash
+   1049 S      0.0   0.1 /usr/bin/bash
+   1048 S      0.0   0.1 /usr/bin/mintty
+   1687 S      0.0   0.1 /usr/bin/ps
+   1684 S      0.0   0.1 /usr/bin/bash
+
+=== Proceso de mayor consumo ===
+   1693 /usr/bin/bash     0.0
+
+=== Conteo por estado ===
+      5 S
+
+=== Proceso de prueba ===
+Proceso de prueba lanzado con PID=1702
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+     1702    1684    1684       6004  pty0      197609 12:12:34 /usr/bin/sleep
+[1]+  1702 Running                    sleep 60 &
+
+=== Terminacion en dos etapas ===
+Termino correctamente con SIGTERM
+
+Monitoreo completado.
