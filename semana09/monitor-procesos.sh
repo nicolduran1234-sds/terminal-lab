@@ -37,3 +37,15 @@ else
   ps -e | tail -n +2 | awk '{print "S"}' | sort | uniq -c
 fi
 echo ""
+
+echo "=== Proceso de prueba ==="
+sleep 60 &
+PID=$!
+echo "Proceso de prueba lanzado con PID=$PID"
+if ps -p "$PID" -o pid,stat,cmd >/dev/null 2>&1; then
+  ps -p "$PID" -o pid,stat,cmd
+else
+  ps -p "$PID"
+fi
+jobs -l
+echo ""
