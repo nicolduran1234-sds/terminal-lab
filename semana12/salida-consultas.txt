@@ -1,0 +1,7 @@
+./consultas.ps1 : No se puede cargar el archivo C:\Users\ASUS\terminal-lab\semana12\consultas.ps1 porque la ejecuci¢n de scripts est  deshabilitada en este sistema. Para obtener m s informaci¢n, consulta el 
+tema about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+En l¡nea: 1 Car cter: 1
++ ./consultas.ps1
++ ~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
