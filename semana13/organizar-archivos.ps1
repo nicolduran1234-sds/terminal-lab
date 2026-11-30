@@ -21,6 +21,7 @@ $Dest   = Join-Path $Base "organized"
 
 # Se parte de cero en cada ejecucion: asi el resultado siempre es el mismo
 if (Test-Path $Mezcla) { Remove-Item $Mezcla -Recurse -Force }
+if (Test-Path $Dest)   { Remove-Item $Dest -Recurse -Force }
 New-Item -ItemType Directory -Path $Mezcla | Out-Null
 
 1..10 | ForEach-Object {
@@ -32,3 +33,24 @@ New-Item -ItemType Directory -Path $Mezcla | Out-Null
 }
 
 Write-Output "Archivos generados: $((Get-ChildItem $Mezcla).Count)"
+
+# Carpetas de destino, una por categoria
+New-Item -ItemType Directory -Force -Path `
+  "$Dest/scripts", "$Dest/documentos", "$Dest/imagenes",
+  "$Dest/registros", "$Dest/otros" | Out-Null
+
+Get-ChildItem $Mezcla -File | Group-Object Extension | ForEach-Object {
+  $ext = $_.Name
+  $destino = switch ($ext) {
+    ".sh"   { "$Dest/scripts" }
+    ".txt"  { "$Dest/documentos" }
+    ".md"   { "$Dest/documentos" }
+    ".jpg"  { "$Dest/imagenes" }
+    ".png"  { "$Dest/imagenes" }
+    ".log"  { "$Dest/registros" }
+    default { "$Dest/otros" }
+  }
+  if ($PSCmdlet.ShouldProcess("$($_.Count) archivo(s) $ext", "Mover a $destino")) {
+    $_.Group | Move-Item -Destination $destino
+  }
+}
