@@ -1,0 +1,137 @@
+Exploracion del sistema - PowerShell
+
+=== /etc ===
+/etc guarda la configuracion del sistema en texto plano.
+
+Name        Length LastWriteTime    
+----        ------ -------------    
+hosts          824 1/4/2024 03:24:05
+lmhosts.sam   3683 1/4/2024 03:24:05
+networks       407 1/4/2024 03:24:05
+protocol      1358 1/4/2024 03:24:05
+services     17635 1/4/2024 03:24:05
+
+
+
+--------------------------------------------------
+
+=== /var ===
+/var guarda datos que cambian: registros, colas y caches.
+
+Name                                         Length LastWriteTime      
+----                                         ------ -------------      
+AMD                                                 9/5/2026 09:14:10  
+ASUS                                                2/7/2026 00:00:36  
+CrossDevice                                         11/6/2026 11:15:32 
+kingsoft                                            17/5/2026 23:03:24 
+Microsoft                                           19/5/2026 22:01:28 
+Microsoft OneDrive                                  7/8/2025 16:17:25  
+Mozilla-1de4eec8-1241-4177-a864-e594e8d1fb38        27/8/2026 21:56:53 
+Package Cache                                       24/8/2026 16:00:39 
+Packages                                            23/11/2026 15:46:00
+Propagation                                         9/5/2026 09:14:10  
+
+
+
+--------------------------------------------------
+
+=== /home ===
+/home contiene un subdirectorio por usuario.
+
+Name   Length LastWriteTime      
+----   ------ -------------      
+ASUS          30/11/2026 00:26:00
+Public        7/8/2025 16:17:01  
+
+
+
+--------------------------------------------------
+
+=== /bin ===
+/bin contiene los programas esenciales del sistema.
+
+Name                Length LastWriteTime      
+----                ------ -------------      
+0409                       1/4/2024 04:06:34  
+AccountHealthAssets        7/8/2025 17:09:58  
+AdvancedInstallers         24/11/2026 00:52:28
+af-ZA                      24/8/2026 18:07:31 
+am-ET                      24/8/2026 18:07:31 
+AMD                        24/11/2026 00:51:50
+AppLocker                  25/5/2026 00:25:09 
+appraiser                  24/11/2026 00:52:28
+ar-SA                      24/8/2026 18:07:31 
+as-IN                      24/8/2026 18:07:31 
+
+
+
+--------------------------------------------------
+
+=== /tmp ===
+/tmp contiene archivos temporales que se borran al reiniciar.
+
+Name                                                                     Length LastWriteTime      
+----                                                                     ------ -------------      
+.arduinoIDE-unsaved20261024-22056-yn9jf3.wgo9                                   24/11/2026 21:51:17
+.arduinoIDE-unsaved20261024-9784-1pfs0ww.caux                                   24/11/2026 19:55:48
+.arduinoIDE-unsaved20261026-14196-16lr0vc.6qwj                                  26/11/2026 11:35:24
+.arduinoIDE-unsaved20261026-14196-2pq2ha.9cmag                                  26/11/2026 11:34:22
+0eb4ec52-8c2b-41b9-9d33-926e7fa001fb_Digital.rar.1fb                            9/6/2026 12:34:45  
+1e30d76f-6863-40b5-b0be-bb8a9eaa94c8_Digital.rar.4c8                            9/6/2026 12:31:58  
+7f3411e3-dbae-45cf-bc0f-f810a1270f43_emulator-demo.rar.emulator-demo.rar        23/11/2026 15:58:09
+arduino-ide2-2d0fd15877107a3bc8e54d7f163b8f52                                   24/11/2026 19:55:53
+arduino-ide2-6e7ef93387c2e7588ab9defce552d4ce                                   26/11/2026 11:34:25
+arduino-ide2-759254ee3e9d378c5b6649bb78ed1c08                                   26/11/2026 11:35:28
+
+
+
+--------------------------------------------------
+
+=== /proc ===
+/proc es virtual: el kernel genera su contenido al leerlo.
+
+Name         Length LastWriteTime      
+----         ------ -------------      
+appcompat           28/8/2026 20:37:29 
+apppatch            24/11/2026 00:53:01
+AppReadiness        26/11/2026 15:22:49
+assembly            2/4/2025 04:38:10  
+ASUS                7/8/2025 16:27:04  
+bcastdvr            24/11/2026 00:52:25
+Boot                1/4/2024 03:34:25  
+Branding            1/4/2024 03:26:06  
+BrowserCore         24/11/2026 00:52:25
+CbsTemp             30/11/2026 00:00:22
+
+
+
+--------------------------------------------------
+
+=== Descubrimiento ===
+Cmdlets con el sustantivo Item:
+Get-Command : No se puede resolver el conjunto de par metros usando los par metros con nombre especificados.
+En C:\Users\ASUS\terminal-lab\semana10\explorar-sistema.ps1: 58 Car cter: 1
++ Get-Command -Noun Item -CommandType Cmdlet |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-Command], ParameterBindingException
+    + FullyQualifiedErrorId : AmbiguousParameterSet,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+Sintesis de la ayuda de Get-ChildItem:
+
+
+Name     : Get-ChildItem
+Synopsis : 
+           Get-ChildItem [[-Path] <string[]>] [[-Filter] <string>] [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Depth <uint32>] [-Force] [-Name] [-UseTransaction] [-Attributes 
+           <FlagsExpression[FileAttributes]>] [-FollowSymlink] [-Directory] [-File] [-Hidden] [-ReadOnly] [-System] [<CommonParameters>]
+           
+           Get-ChildItem [[-Filter] <string>] -LiteralPath <string[]> [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Depth <uint32>] [-Force] [-Name] [-UseTransaction] [-Attributes 
+           <FlagsExpression[FileAttributes]>] [-FollowSymlink] [-Directory] [-File] [-Hidden] [-ReadOnly] [-System] [<CommonParameters>]
+           
+
+
+
+
+Cantidad de elementos en /etc:
+5
+
+Exploracion completada.
