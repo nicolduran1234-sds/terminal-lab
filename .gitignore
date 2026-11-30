@@ -16,3 +16,5 @@ respaldo-*.tar.gz
 #credenciales
 .env
 semana05/datos/
+semana13/mezcla/
+semana13/organized/
